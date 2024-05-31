@@ -1,6 +1,6 @@
 # PlayDeck Guide to Launch your game inside Telegram
 
-
+![cover](https://pd-static.playdeck.io/static/210033.jpg)
 
 * [What Is PlayDeck?](#what-is-playdeck)
 * [What Is a Game in PlayDeck?](#what-is-a-game-in-playdeck)
