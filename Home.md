@@ -17,7 +17,7 @@ Games in PlayDeck can vary in genre, complexity, and gameplay mechanics. They ca
 * It is a web-based application inside Telegram.
 * It can open directly from a Telegram chat, group, or /channel. 
 * It can be shared directly from the game interface. 
-* If you already have a game built on HTML5 or WebGL ([Unity](https://github.com/ton-play/playdeck-unity-integration?tab=readme-ov-file#introduction), Phaser, PixiJS, BabylonJS, Cocos2d, and others), you can easily adapt it to work on our platform.
+* If you already have a game built on HTML5 or WebGL ([Unity](https://github.com/ton-play/playdeck-integration-guide/wiki/3.-Integration-with-Unity), Phaser, PixiJS, BabylonJS, Cocos2d, and others), you can easily adapt it to work on our platform.
 
 You have games → your players have Telegram accounts → they want to play your game directly on Telegram → here comes [the PlayDeck Toolkit](https://github.com/ton-play/playdeck-integration-guide/wiki/1.-PlayDeck-Toolkit-Solutions)!
 
