@@ -1,6 +1,6 @@
 Q: How do I know that my game is running inside telegram?
 
-A: In case of iframe launch there is no way to detect it, but we pass `telegram=true` query parameter into every game url so you can check it and find out telegram startup
+A: In case of iframe launch there is no way to detect it, but we pass `telegram=true` and `playdeck=true` query parameter into every game url so you can check it and find out telegram startup
 
 ---
 
