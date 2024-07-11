@@ -1,4 +1,4 @@
-### 7. Advertising
+### Advertising
 
 Call this method for showing ads
 
