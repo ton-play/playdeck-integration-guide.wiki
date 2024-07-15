@@ -1,5 +1,5 @@
 Any questions? Let's get in touch!
 
-- Telegram: [@playdeck_devs](https://t.me/playdeck_devs)
+- Telegram: [@playdeckdevonboardingbot](https://t.me/playdeckdevonboardingbot)
 - Website: [tonplay.io](https://tonplay.io)
 - Our game platform: [PlayDeck](https://t.me/playdeckbot)
