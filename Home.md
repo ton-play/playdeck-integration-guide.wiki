@@ -1,29 +1,22 @@
-# PlayDeck Guide to Launch your game inside Telegram
-
-![cover](https://pd-static.playdeck.io/static/doc-cover.jpg)
-
-* [What Is PlayDeck?](#what-is-playdeck)
-* [What Is a Game in PlayDeck?](#what-is-a-game-in-playdeck)
-* [Contact Us](#contact-us)
-
-
 ## What Is PlayDeck?
-PlayDeck is a Telegram-native gaming marketplace that empowers game developers to showcase their games on one of the fastest-growing social platforms. With PlayDeck toolkit solutions, you can launch Web2 and Web3 games on Telegram and use all the benefits of social and referral mechanics to boost traffic and revenue.
 
-Games in PlayDeck can vary in genre, complexity, and gameplay mechanics. They can range from simple arcade-style games to more intricate multiplayer experiences. PlayDeck games are lightweight and accessible, and users can play them seamlessly within the Telegram app without downloads or installation.
+**PlayDeck** is a Telegram-native gaming marketplace that empowers game developers to showcase their games on one of the fastest-growing social platforms. With **PlayDeck**, you can launch Web2 and Web3 games on Telegram and use all the benefits of social and referral mechanics to boost traffic and revenue.
 
+## Why choose PlayDeck?
 
-## What Is a Game in PlayDeck?
-* It is a web-based application inside Telegram.
-* It can open directly from a Telegram chat, group, or /channel. 
-* It can be shared directly from the game interface. 
-* If you already have a game built on HTML5 or WebGL ([Unity](https://github.com/ton-play/playdeck-integration-guide/wiki/3.-Integration-with-Unity), Phaser, PixiJS, BabylonJS, Cocos2d, and others), you can easily adapt it to work on our platform.
+- **Seamless integration:** Easily integrate your games with Telegram using our developer-friendly tools.
+- **Monetization options:** Unlock in-app payments and ad integrations to maximize earnings.
+- **Promotion Tools:** Access millions of Telegram users through direct push notifications. Use promo banners, tasks in the Wheel of Fortune, and curated game collections to boost visibility and attract traffic.
+- **Advanced analytics:** Track performance and optimize your strategy with real-time data.
+- **Instant Audience Access:** Reach millions of users instantly, with no downloads or installations required.
 
-You have games → your players have Telegram accounts → they want to play your game directly on Telegram → here comes [the PlayDeck Toolkit](https://github.com/ton-play/playdeck-integration-guide/wiki/1.-PlayDeck-Toolkit-Solutions)!
+## What makes PlayDeck unique?
 
-## Contact Us
-Any questions? Let's get in touch!
+**PlayDeck** supports all genres, from casual arcade hits to immersive multiplayer experiences. With lightweight games that run seamlessly in Telegram, **PlayDeck** offers simple integration, first-line support, and proven marketing tools—making it easy to reach players without downloads or installations.
 
-- Telegram: [@playdeckdevonboardingbot](https://t.me/playdeckdevonboardingbot)
-- Website: [tonplay.io](https://tonplay.io)
-- Our game platform: [PlayDeck](https://t.me/playdeckbot)
+You have games → your players can use Telegram → they want to play your game  with friends directly on Telegram → here comes **PlayDeck**
+
+----
+<div dir="rtl">
+
+[Next: Glossary](Glossary)
