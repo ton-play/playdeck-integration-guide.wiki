@@ -1,0 +1,387 @@
+
+
+## Required Steps
+
+### Exchange of information with the Wrapper
+
+#### [`loading: (pct: number | undefined) => void`]()
+```javascript
+// This method is sent unilaterally only to our integration environment.
+// Causes our integration environment to display the download percentage of your game.
+// Accepts values from 0 to 100 as a percentage. If you do not pass a value when calling at all,
+// then the method will automatically simulate loading up to 80%.
+// In order for the progress bar to become a Play button, you need to pass the value 100.
+
+const parent = window.parent.window;
+
+// We call the loading method without passing a value
+// so that the integration environment starts displaying the loading process
+parent.postMessage({ playdeck: { method: 'loading' } }, '*');
+// Artificially slow down the download completion call by 1 second
+setTimeout(() => {
+  parent.postMessage({ playdeck: { method: 'loading', value: 100 } }, '*');
+}, 1000);
+```
+#### [`getPlaydeckState: () => boolean`]()
+```javascript
+// This method will return you information about
+// whether our integration environment overlay is currently open.
+
+const parent = window.parent.window;
+parent.postMessage({ playdeck: { method: 'getPlaydeckState' } }, '*');
+
+window.addEventListener('message', ({ data }) => {
+  const playdeck = data?.playdeck;
+  if (!playdeck) return;
+
+  if (playdeck.method === 'getPlaydeckState') {
+    window.isPlayDeckOpened = playdeck.value; // `value` === true or false;
+  }
+});
+```
+#### [`gameEnd: () => void`]()
+```javascript
+// This method is sent unilaterally only to our integration environment.
+// It signals to our integration environment that the game has been over.
+// After that we demonstrate the popup.
+
+const parent = window.parent.window;
+parent.postMessage({ playdeck: { method: 'gameEnd' } }, '*');
+```
+
+### Payments
+
+#### [`requestPayment: ( { "amount": number, "description": string, "photoUrl?": string, "externalId": string } ) => void`]()
+```javascript
+  /**
+  * constraints:
+  * amount >= 1 and integer
+  * description.length <= 255
+  */
+
+  requestPayment: ("amount": number, "description": string, "photoUrl?": string, "externalId": string) => { url: string }
+
+const parent = window.parent.window;
+parent.postMessage({ playdeck: { method: 'requestPayment', value: {"amount": number, 
+                                                                   "description": string, 
+                                                                   "photoUrl?": string, 
+                                                                   "externalId": string} } },'*'); // Unique order identifier in your system, which you can use to check in postback that payment was
+
+
+window.addEventListener('message', ({ data }) => {
+  const playdeck = data?.playdeck;
+  if (!playdeck) return;
+
+  if (playdeck.method === 'requestPayment') {
+    console.log(playdeck.value); // { url: 'https://t.me/$XIVLvBpfOEsBBwAARs....' } // payment link
+  }
+});
+```
+
+> How to open links is described in the chapter **Sharing and opening links.**
+
+#### [`getPaymentInfo: ( { externalId: string } ) => { paid: boolean, telegramId: number | null, datetime: number | null; }`]()
+
+Get the payment status via our backend. It is performed using the externalId that was used at the time the payment was created.
+
+```javascript
+
+const parent = window.parent.window;
+
+parent.postMessage({ playdeck: { method: "getPaymentInfo", value: { "externalId": string } } },'*');
+
+window.addEventListener('message', ({ data }) => {
+  const playdeck = data?.playdeck;
+  if (!playdeck) return;
+
+  if (playdeck.method === 'getPaymentInfo') {
+    console.log(playdeck.value); // PaymentInfo
+  }
+});
+```
+
+The PaymentInfo object looks like this:
+
+```json
+interface PaymentInfo {
+  paid: boolean;
+  telegramId: number | null;
+  datetime: number | null;
+  amount: number;
+}
+```
+
+> If externalId order was paid, than paid=true, telegramId=payerTgId, datetime=payTime. Otherwise paid=false, telegramId=null, datetime=null
+
+
+#### [`invoiceClosed: () => { status: 'paid' | 'cancelled' | 'failed' | 'pending' }`]()
+Payment tracking via the telegram client. As soon as there is a change in the payment process, the variable update will be sent to the game. You cannot call it manually.
+```javascript
+const parent = window.parent.window;
+
+window.addEventListener('message', ({ data }) => {
+  const playdeck = data?.playdeck;
+  if (!playdeck) return;
+
+  if (playdeck.method === 'invoiceClosed') {
+    console.log(playdeck.value); // { status: 'paid' | 'cancelled' | 'failed' | 'pending' }
+  }
+});
+```
+
+> If you open two payment screens by mistake, the results will always be "cancelled".
+
+### Advertising monetization
+
+#### [`showAd: ()`]()
+
+After this method call you can catch one or more of following events:
+
+```javascript
+const { parent } = window;
+parent.postMessage({ playdeck: { method: "showAd"} },'*');
+
+window.addEventListener('message', ({ data }) => {
+  const playdeck = data?.playdeck;
+  if (!playdeck) return;
+
+  if (playdeck.method === 'rewardedAd') {
+    console.log(playdeck.value); // user has been watched ad
+  }
+  if (playdeck.method === 'errAd') {
+    console.log(playdeck.value); // something went wrong at advert provider
+  }
+  if (playdeck.method === 'skipAd') {
+    console.log(playdeck.value); // user has been skip ad
+  }
+  if (playdeck.method === 'notFoundAd') {
+    console.log(playdeck.value); // advert provider doesn't return any ad
+  }
+  if (playdeck.method === 'startAd') {
+    console.log(playdeck.value); // user has been started watching ad
+  }
+});
+```
+
+**! Pay your attention ! :**
+
+> Ad events can be changed anytime but we are guarantee that rewardedAd and errAd events will always exists.
+> Depending on advert provider type of playdeck.value can be any.
+
+
+## Highly Recommended Steps
+
+### Getting user information
+
+#### [`getUserProfile: () => Profile`]()
+```javascript
+// This method allows you to get user profile data
+
+type Profile = {
+  avatar: string,
+  username: string,
+  firstName: string,
+  lastName: string,
+  telegramId: number,
+  locale: 'en' | 'ru',
+  token: string, // You can read more about our jwt token https://github.com/ton-play/playdeck-integration-guide/wiki/4.--User-JWT
+  params: { [key: string]: string }, // You can create a link with a query string to the game using the method customShare or getShareLink
+  sessionId: string,
+  currentGameStarted: number
+};
+
+const parent = window.parent.window;
+parent.postMessage({ playdeck: { method: 'getUserProfile' } }, '*');
+
+window.addEventListener('message', ({ data }) => {
+  const playdeck = data?.playdeck;
+  if (!playdeck) return;
+
+  if (playdeck.method === 'getUserProfile') {
+    console.log(playdeck.value); // Profile
+  }
+});
+```
+
+### Cloud save
+
+#### [`setData: (key: string, data: string) => void`]()
+```javascript
+  /**
+   * Set Data - use to save arbitrary data in between sessions.
+   * @param {string} data - value (limit 10Kb)
+   * @param {string} key - key name (length limit 50 symbols) 
+  */
+  setData: (key: string, data: string) => void
+
+  /**
+   * Get Data - use to obtain saved data.
+   * @param {string} key - key name
+   * @return
+   * `{"playdeck": {
+   *   "method": "getData",
+   *   "value": "value",
+   *   "key": "key"}
+   * }`
+  */
+  getData: (key: string) => Object
+```
+#### [`getData: (key: string) => { key: key, data: data }`]()
+```javascript
+// This method allows you to read previously written data by key.
+// If there is no value for this key, it will return an empty object.
+// Use the `setData` method to save the data.
+
+const parent = window.parent.window;
+parent.postMessage({ playdeck: { method: 'getData', key: key } }, '*');
+
+window.addEventListener('message', ({ data }) => {
+  const playdeck = data?.playdeck;
+  if (!playdeck) return;
+
+  if (playdeck.method === 'getData') {
+    if (playdeck.key === 'x') {
+      window.customData = playdeck.value;
+    }
+  }
+});
+```
+
+### Analytics
+
+#### [`sendGameProgress: (achievements: Achievement[], progress: Progress) => void`]()
+```javascript
+
+  interface Achievement {
+    name: string;
+    description: string (optional);
+    points: number (optional);
+    value: number (optional);
+    additional_data: {
+      [key: string]: any;
+    };
+  };
+
+  interface Progress = {
+    level?: number;
+    isLastLevel?: boolean;
+    xp?: number;
+  };
+
+  /**
+  * Send game progress in analytics
+  * @param {Achievement[]} achievements - a list of achievements to report. This parameter is optional, but you must specify at least one of either "achievements" or "progress".
+  * @param {Progress} progress - current progress data to be reported. This parameter is optional, but you must specify at least one of either "achievements" or "progress".
+  */
+  sendGameProgress: (achievements: Achievement[], progress: Progress) => void
+  (for example: sendGameProgress: (achievements: [{name: 'Level 5', description: 'Reach 5th level', points: 100}], progress: {level: 5, isLastLevel: false}) )
+```
+#### [`sendAnalyticNewSession: (event: Event) => void`]()
+```javascript
+  /**
+  * Recording a new game session. If your game has short sessions (for example, floppy bird), 
+  * then count each attempt as a new session
+  */
+  sendAnalyticNewSession: () => void
+```
+#### [`sendAnalytics: (event: Event) => void`]()
+```javascript
+/* This method allows you to send game events to our integration environment*/
+
+const parent = window.parent.window;
+
+type Event = {
+  name: string,
+  type: string,
+  user_properties: Record<string, any>,
+  event_properties: {
+    name: string,
+    [key: string]: any,
+  },
+};
+
+const event_example: Event = {
+  type: 'click',
+  user_properties: {},
+  event_properties: {
+    name: 'play_button',
+  },
+};
+parent.postMessage(
+  { playdeck: { method: 'sendAnalytics', value: event_example } },
+  '*'
+);
+```
+
+### Sharing and opening links
+
+#### [`customShare: (object) => void`]()
+```javascript
+  // Creating a telegram link with a query string and starts the share procedure
+  // You can get a query string from the game using the following methods getUrlParams and getUserProfile
+
+const parent = window.parent.window;
+parent.postMessage({ playdeck: { method: "customShare", value: {[key: string]: string} } }, "*");
+```
+#### [`getShareLink: (object) => string`]()
+```javascript
+// Creating a telegram link with a query string
+// You can get a query string from the game using the following methods getUrlParams and getUserProfile
+
+const parent = window.parent.window;
+parent.postMessage({ playdeck: { method: "getShareLink", value: {[key: string]: string} } }, "*");
+
+window.addEventListener("message", ({ data }) => {
+  const playdeck = data?.playdeck;
+  if (!playdeck) return;
+
+  if (playdeck.method === "getShareLink") {
+    console.log(playdeck.value) // link to the game
+  }
+});
+```
+#### [`openTelegramLink: (url: string) => void`]()
+```javascript
+// This method allows you to open links from within telegram clients
+// Method is device aware:
+// On Desktop clients links always open in an external browser (user's default browser in OS)
+// On mobile clients:
+// -- if link is telegram link (t.me, telegram.me) --> opens inside // telegram's internal browser
+// -- if link to external resource (google.com, etc) --> open in an // external browser
+
+const parent = window.parent.window;
+
+parent.postMessage(
+  {
+    playdeck: {
+      method: 'openTelegramLink',
+      value: 'https://t.me/playdeckbot/market',
+    },
+  },
+  '*'
+);
+```
+
+### User token
+
+#### [`getToken: () => { token: token }`]()
+```javascript
+// This method allows you to get user JWT token
+
+const { parent } = window;
+parent.postMessage({ playdeck: { method: 'getToken' } }, '*');
+
+window.addEventListener('message', ({ data }) => {
+  const playdeck = data?.playdeck;
+  if (!playdeck) return;
+
+  if (playdeck.method === 'getToken') {
+    console.log(playdeck.value); // { token: '123456789...' }
+  }
+});
+```
+----
+[Back: Highly recommended steps](Highly-recommended-steps)
+<div dir="rtl">
+
+[Next: Tutorials](Tutorials)
