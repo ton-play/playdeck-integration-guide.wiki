@@ -50,6 +50,7 @@ if (hex(HMAC_SHA256(data_check_string, secret_key)) == hash)
 
 _**Note:**_ you can use [this page](https://gist.github.com/anonymous/6516521b1fb3b464534fbc30ea3573c2) with Telegram auth validation as an example of a multi-language implementation of this logic (**look into comments section** for any other language implementations from community). Also, below is a ready-made javascript and python implementation:
 
+javascript:
 ```javascript
 const crypto = require('crypto');
 
@@ -76,6 +77,7 @@ const computedHash = hmacSha256(dataCheckString, secretKey).toString('hex');
 console.log(computedHash === expectedHash);
 ```
 
+python:
 ```python
 import hashlib
 import hmac
