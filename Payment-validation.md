@@ -48,28 +48,56 @@ if (hex(HMAC_SHA256(data_check_string, secret_key)) == hash)
 }
 ```
 
-_**Note:**_ you can use [this page](https://gist.github.com/anonymous/6516521b1fb3b464534fbc30ea3573c2) with Telegram auth validation as an example of a multi-language implementation of this logic (**look into comments section** for any other language implementations from community). Also, below is a ready-made javascript implementation:
+_**Note:**_ you can use [this page](https://gist.github.com/anonymous/6516521b1fb3b464534fbc30ea3573c2) with Telegram auth validation as an example of a multi-language implementation of this logic (**look into comments section** for any other language implementations from community). Also, below is a ready-made javascript and python implementation:
 
 ```javascript
-async function validate(data, game_token) {
-  const encoder = new TextEncoder()
+const crypto = require('crypto');
 
-  const checkString = await Object.keys(data.payment)
-    .map((key) => `${key}=${data[key]}`)
-    .sort()
-    .join("\n")
-
-  const tokenKey = await crypto.subtle.digest('SHA-256', encoder.encode(game_token))
-  const secretKey = await crypto.subtle.importKey("raw", tokenKey, {name: "HMAC", hash: "SHA-256"}, true, ["sign"])
-  const signature = await crypto.subtle.sign("HMAC", secretKey, encoder.encode(checkString))
-
-  const hex = [...new Uint8Array(signature)].map(b => b.toString(16).padStart(2, '0')).join('')
-
-  //console.log('original hash:', data.hash)
-  //console.log('computed hash:', hex)
-
-  return data.hash === hex
+function hmacSha256(data, key) {
+  return crypto.createHmac('sha256', key).update(data).digest();
 }
+
+const p = {
+  telegramId: 1234567890,
+  amount: 10,
+  successful: true,
+  externalId: 'order_p_12',
+};
+
+const token = 'hpXXKPbIWT';
+const expectedHash = '68fa4570ea8134e9381a72b771ea00184db008be5ad98ab9283935653db3cb5d';
+const dataCheckString = Object.keys(p)
+  .sort()
+  .map((k) => `${k}=${p[k]}`)
+  .join('\n');
+const secretKey = hmacSha256(token, Buffer.from('WebAppData', 'utf-8'));
+const computedHash = hmacSha256(dataCheckString, secretKey).toString('hex');
+
+console.log(computedHash === expectedHash);
+```
+
+```python
+import hashlib
+import hmac
+
+
+def hmac_sha256(data, key):
+    return hmac.new(key, data.encode("utf-8"), digestmod=hashlib.sha256)
+
+
+p = {
+    "telegramId": 1234567890,
+    "amount": 10,
+    "successful": "true",
+    "externalId": "order_p_12",
+}
+
+token = "hpXXKPbIWT"
+expectedHash = "68fa4570ea8134e9381a72b771ea00184db008be5ad98ab9283935653db3cb5d"
+data_check_string = "\n".join(list(["{}={}".format(k, p[k]) for k in sorted(p.keys())]))
+secret_key = hmac_sha256(token, "WebAppData".encode("utf-8")).digest()
+
+print(hmac_sha256(data_check_string, secret_key).hexdigest() == expectedHash)
 ```
 
 As a result, **for the example event above** we get data check string:
