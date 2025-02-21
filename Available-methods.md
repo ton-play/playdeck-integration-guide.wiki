@@ -129,9 +129,6 @@ window.addEventListener('message', ({ data }) => {
 });
 ```
 
-> If you open two payment screens by mistake, the results will always be "cancelled".
-
-
 #### [`sendTonTransaction: () => { status: 'success' | 'error', result?: { boc: string }, error?: Error }`]()
 You can also make payments via [ton connect](https://docs.ton.org/v3/guidelines/ton-connect/overview). We provide a separate method for this:
 
