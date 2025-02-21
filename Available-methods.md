@@ -131,6 +131,24 @@ window.addEventListener('message', ({ data }) => {
 
 > If you open two payment screens by mistake, the results will always be "cancelled".
 
+
+#### [`sendTonTransaction: () => { status: 'success' | 'error', result?: { boc: string }, error?: Error }`]()
+You can also make payments via [ton connect](https://docs.ton.org/v3/guidelines/ton-connect/overview). We provide a separate method for this:
+
+```javascript
+const parent = window.parent.window;
+
+parent.postMessage({
+  playdeck: {
+    method: 'sendTonTransaction',
+    value: {
+      amount: 0.1 // 0.1 TON (not nanoton)
+    }
+  }}, '*')
+```
+
+After the call, the payment dialog box will open. If the user is not connected to the wallet account, the activation procedure will open, and then to continue the payment, you will have to call the method again.
+
 ### Advertising monetization
 
 #### [`showAd: ()`]()
