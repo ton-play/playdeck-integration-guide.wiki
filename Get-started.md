@@ -1,6 +1,6 @@
 Inside **Playdeck**, your **Game** runs in an iFrame in **Wrapper**. Interaction between **Game** and **Wrapper** is built on window.postMessage. [Window: postMessage() docs](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)
 
-![integration schema](https://pd-static.playdeck.io/static/pd-wr.png)
+![integration schema](https://pd-static.playdeck.io/static/PlayDeckOverview.png)
 
 
 **Let's look at an example of listening to messages and processing data from Wrapper.**
