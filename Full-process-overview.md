@@ -1,6 +1,6 @@
 
 
-![full integration process](https://pd-static.playdeck.io/static/full.png)
+![full integration process](https://pd-static.playdeck.io/static/PlayDeckIntegration.png)
 ----
 [Back: Game requirements](Game-requirements)
 <div dir="rtl">
