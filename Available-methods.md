@@ -355,6 +355,13 @@ window.addEventListener("message", ({ data }) => {
   }
 });
 ```
+
+- You can pass `key: value` into shared link params
+- If `value` is not an Object, then Object with `key: default` will be created 
+- You can retrieve this parameters later using `getUrlParams` and `getUserProfile` methods
+
+
+
 #### [`openTelegramLink: (url: string) => void`]()
 ```javascript
 // This method allows you to open links from within telegram clients
