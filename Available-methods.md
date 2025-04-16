@@ -220,14 +220,14 @@ window.addEventListener('message', ({ data }) => {
 
 ### Cloud save
 
-#### [`setData: (key: string, data: string) => void`]()
+#### [`setData: (key: string, value: string) => void`]()
 ```javascript
   /**
    * Set Data - use to save arbitrary data in between sessions.
-   * @param {string} data - value (limit 10Kb)
+   * @param {string} value - data (limit 10Kb)
    * @param {string} key - key name (length limit 50 symbols) 
   */
-  setData: (key: string, data: string) => void
+  setData: (key: string, value: string) => void
 
   /**
    * Get Data - use to obtain saved data.
@@ -235,13 +235,13 @@ window.addEventListener('message', ({ data }) => {
    * @return
    * `{"playdeck": {
    *   "method": "getData",
-   *   "value": "value",
+   *   "value": "data",
    *   "key": "key"}
    * }`
   */
   getData: (key: string) => Object
 ```
-#### [`getData: (key: string) => { key: key, data: data }`]()
+#### [`getData: (key: string) => { key: key, value: data }`]()
 ```javascript
 // This method allows you to read previously written data by key.
 // If there is no value for this key, it will return an empty object.
