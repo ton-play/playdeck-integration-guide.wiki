@@ -270,8 +270,8 @@ window.addEventListener('message', ({ data }) => {
   interface Achievement {
     name: string;
     description: string (optional);
-    points: number (optional);
-    value: number (optional);
+    points: number (optional); // the number of points for which the achievement was awarded
+    value: number (optional);  // the value of achievement (10 level, 5 enemies, etc )
     additional_data: {
       [key: string]: any;
     };
