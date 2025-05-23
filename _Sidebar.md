@@ -8,6 +8,7 @@
 - [Available methods](Available-methods)
 - [Tutorials](Tutorials)
   - [User token](User-token)
+  - [Telegram initData](Telegram-initData)
   - [Payment Validation](Payment-validation)
 - [FAQ](FAQ)
 - [Contact us](Contact-us)
