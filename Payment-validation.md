@@ -5,24 +5,57 @@
 
 > Telegram stars is the internal currency of telegram. Payment through it can be made using **Wrapper**. 
 
-To track successful payments, set up a publicly accessible webhook that accepts POST requests with the specified payload format. **For example, this:**
+### Step 1. Set up a publicly accessible webhook that accepts POST requests and set this url as game postback URL in Admin Panel
+
+### Step 2. Generate payment link using [`requestPayment` method](https://github.com/ton-play/playdeck-integration-guide/wiki/Available-methods#requestpayment---amount-number-description-string-photourl-string-externalid-string----void)
+
+### Step 3. Open payment link usin [`openTelegramLink` method](https://github.com/ton-play/playdeck-integration-guide/wiki/Available-methods#opentelegramlink-url-string--void)
+
+### Step 4. _(optional)_ Confirm that incoming payment is correct by validation of `postback.checkout` event 
+
+**Developer** can enable `pre-checkout` events on demand and approve that current payment is still valid, payer and order is correct and digital item is still available. **PlayDeck** does not send pre-checkout events by default. 
+
 
 ```json
 {
-"hash": "68fa4570ea8134e9381a72b771ea00184db008be5ad98ab9283935653db3cb5d",
-"message": null,
-"payment": {
-    "telegramId": 1234567890,
-    "amount": 10,
-    "successful": true,
-    "externalId": "order_p_12"
+    "hash": "68fa4570ea8134e9381a72b771ea00184db008be5ad98ab9283935653db3cb5d",
+    "checkout": {
+        "telegramId": 1234567890,
+        "amount": 10,
+        "externalId": "order_p_12"
+    }
+}
+
+```
+
+**Event is received by the endpoint on the backend of the game**
+
+`hash` - event signature (validation described below)
+
+**Server response status code 200: proceed payment**
+
+Otherwise : stop payment procedure
+
+### Step 5. On successful payment **PlayDeck** will notify by `postback.payment` event
+
+
+```json
+{
+    "hash": "68fa4570ea8134e9381a72b771ea00184db008be5ad98ab9283935653db3cb5d",
+    "payment": {
+        "telegramId": 1234567890,
+        "amount": 10,
+        "successful": true,
+        "externalId": "order_p_12"
     }
 }
 ```
-Event types are defined by root keys.
+
 **Event is received by the endpoint on the backend of the game**
 
-hash - event signature. 
+`hash` - event signature (validation described below)
+
+
 
 ## **Payload signature validation**
 
