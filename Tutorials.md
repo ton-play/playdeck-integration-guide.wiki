@@ -1,6 +1,7 @@
 
 
 - [User token](User-token)
+- [Telegram initData](Telegram-initData)
 - [Payment validation](Payment-validation)
 
 ----
