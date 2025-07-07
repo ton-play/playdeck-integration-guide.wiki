@@ -70,6 +70,12 @@ POST /invoice
 | orderId     | String  | Your unique order ID         |  true    |
 | amount      | Integer | Amount to be paid (in cents) |  true    |
 
+### Request Headers 
+
+```
+X-Auth-Tpay: $paymentKey
+```
+
 ### Response
 ```json
 {
