@@ -68,7 +68,7 @@ POST /invoice
 | title       | String  | Title of the payment invoice |  true    |
 | description | String  | Description of the invoice   |  true    |
 | orderId     | String  | Your unique order ID         |  true    |
-| amount      | Integer | Amount to be paid (in cents) |  true    |
+| amount      | Integer | Amount to be paid (in Stars) |  true    |
 
 ### Request Headers 
 
@@ -94,3 +94,27 @@ X-Auth-Tpay: $paymentKey
 2. **Create Invoice** → Get the payment `url`.
 3. **Redirect Customer** → Customer completes payment via the URL.
 4. **Receive Webhook** → Payment status updates sent to your webhook.
+
+### Webhook payload example
+
+```json
+{
+  "hash": "abc123def456",
+  "payment": {
+    "telegramId": 123456789,
+    "amount": 2500,
+    "successful": true,
+    "externalId": "ext-987654321"
+  }
+}
+```
+
+`hash` - message signature that you can validate using this logic
+
+`payment.telegramId` - payer telegram id
+
+`payment.amount`     - amount in XTR (stars)
+
+`payment.successful` - always true if you has been received this webhook
+
+`payment.externalId` - unique order id in your system    
