@@ -10,5 +10,6 @@
   - [User token](User-token)
   - [Telegram initData](Telegram-initData)
   - [Payment Validation](Payment-validation)
+  - [Stars Payment Service](Stars-Payment-API)
 - [FAQ](FAQ)
 - [Contact us](Contact-us)
