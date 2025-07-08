@@ -109,7 +109,7 @@ X-Auth-Tpay: $paymentKey
 }
 ```
 
-`hash` - message signature that you can validate using this logic
+`hash` - message signature that you can validate [using this logic](https://github.com/ton-play/playdeck-integration-guide/wiki/Payment-validation#payload-signature-validation) (use your $paymentKey instead of $token in this example)
 
 `payment.telegramId` - payer telegram id
 
