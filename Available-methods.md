@@ -59,13 +59,15 @@ parent.postMessage({ playdeck: { method: 'gameEnd' } }, '*');
   * description.length <= 255
   */
 
-  requestPayment: ("amount": number, "description": string, "photoUrl?": string, "externalId": string) => { url: string }
+  requestPayment: ("amount": number, "description": string, "photoUrl?": string, "externalId": string, "isTest": boolean) => { url: string }
 
 const parent = window.parent.window;
 parent.postMessage({ playdeck: { method: 'requestPayment', value: {"amount": number, 
                                                                    "description": string, 
                                                                    "photoUrl?": string, 
-                                                                   "externalId": string} } },'*'); // Unique order identifier in your system, which you can use to check in postback that payment was
+                                                                   "externalId": string, // Unique order identifier in your system, which you can use to check in postback that payment was
+                                                                   "isTest": boolean, // optional field, set true for get successful postback after 5sec automatically 
+} } },'*'); 
 
 
 window.addEventListener('message', ({ data }) => {
