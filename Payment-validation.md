@@ -38,6 +38,7 @@ Otherwise : stop payment procedure
 
 ### Step 5. On successful payment **PlayDeck** will notify by `postback.payment` event
 
+**Important note: if you have passed `isTest` flag into `requestPayment` method you will receive postback event automatically after 5sec without   having to pay**
 
 ```json
 {
