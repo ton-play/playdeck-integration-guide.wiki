@@ -23,6 +23,8 @@ This method allows to verify `initData` string.
 `active` - is passed initData was generated less than 1h
 `userUid` - telegram id
 
+You can also easily validate PlayDeck initData using `signature` field according to this official Telegram Guide: https://docs.telegram-mini-apps.com/platform/init-data#using-telegram-public-key
+
 ----
 <div dir="ltr">
 
