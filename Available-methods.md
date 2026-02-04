@@ -204,7 +204,8 @@ type Profile = {
   token: string, // You can read more about our jwt token https://github.com/ton-play/playdeck-integration-guide/wiki/4.--User-JWT
   params: { [key: string]: string }, // You can create a link with a query string to the game using the method customShare or getShareLink
   sessionId: string,
-  currentGameStarted: number
+  currentGameStarted: number,
+  tests: { labels:[] }  // game specific user labels (AB test etc)
 };
 
 const parent = window.parent.window;
