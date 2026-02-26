@@ -387,6 +387,27 @@ parent.postMessage(
 );
 ```
 
+#### [`hapticFeedback: (object) => void`]()
+```
+// selectionChanged — no params
+parent.postMessage(
+  { playdeck: { method: 'hapticFeedback', value: { type: 'selectionChanged' } } },
+  '*'
+);
+
+// impactOccurred — one of: light | medium | heavy | rigid | soft
+parent.postMessage(
+  { playdeck: { method: 'hapticFeedback', value: { type: 'impactOccurred', style: 'medium' } } },
+  '*'
+);
+
+// notificationOccurred — one of: error | success | warning
+parent.postMessage(
+  { playdeck: { method: 'hapticFeedback', value: { type: 'notificationOccurred', notificationType: 'success' } } },
+  '*'
+);
+```
+
 ### User token
 
 #### [`getToken: () => { token: token }`]()
