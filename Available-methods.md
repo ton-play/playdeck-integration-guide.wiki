@@ -221,6 +221,29 @@ window.addEventListener('message', ({ data }) => {
 });
 ```
 
+### Getting user platform
+
+#### [`getPlatform: () => string`]()
+```javascript
+
+window.addEventListener('message', (event) => {
+  const { playdeck } = event.data;
+  if (playdeck?.method === 'getPlatform') {
+    console.log('Platform:', playdeck.value); // "android", "ios", etc.
+  }
+});
+```
+| Value      | Platform |
+| ----------- | ----------- |
+| android      | Telegram for Android       |
+| ios      | Telegram for iOS       |
+| tdesktop      | Telegram Desktop (Windows/Linux)       |
+| macos      | Telegram for macOS       |
+| web      | Telegram Web K       |
+| weba   | Telegram Web A        |
+
+**web** and **weba** is a different realisation of Telegram web version. Selected randomly for each user on the Telegram side.
+
 ### Cloud save
 
 #### [`setData: (key: string, value: string) => void`]()
