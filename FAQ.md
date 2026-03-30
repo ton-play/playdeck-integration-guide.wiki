@@ -1,5 +1,16 @@
+Q: How to debug apps in Telegram?
 
-Q: How do I know that my game is running inside telegram?
+A: You can debug your app using webview devtools from Telegram Desktop ([guide](https://core.telegram.org/bots/webapps#debug-mode-for-mini-apps))
+
+---
+
+Q: I need/don't need caching inside Telegram 
+
+A: You can control how webview is caching data using `Cache-Control` http headers ([guide](https://old-docs.ton.org/v3/guidelines/dapps/tma/tutorials/step-by-step-guide#create-your-mini-app))
+
+---
+
+Q: How do I know that my game is running inside PlayDeck?
 
 A: In case of iframe launch there is no way to detect it, but we pass `telegram=true` and `playdeck=true` query parameter into every game url so you can check it and find out telegram startup
 
