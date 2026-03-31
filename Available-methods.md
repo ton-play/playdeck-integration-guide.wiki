@@ -449,6 +449,79 @@ window.addEventListener('message', ({ data }) => {
   }
 });
 ```
+
+### WebApp API 
+
+#### [`backButtonShow: () => void`]()
+
+Control the native Telegram Mini App Back Button from inside your iframe game.
+
+By default, the Playdeck wrapper manages the Back Button on behalf of the user (e.g. returning to the marketplace). These methods let your game take full control: while the game holds ownership, tapping the Back Button sends an event to the game instead of navigating the user away.
+
+This method helps to show the Telegram Back Button and transfers ownership to the game.
+While the game is in control, tapping the button will not trigger the wrapper's default "return to marketplace" action — the click is forwarded to the game as a backButtonClicked event instead.
+
+```javascript
+const parent = window.parent.window;
+parent.postMessage({ playdeck: { method: 'backButtonShow' } }, '*');
+```
+
+#### [`backButtonHide: () => void`]()
+
+```javascript
+
+const parent = window.parent.window;
+parent.postMessage({ playdeck: { method: 'backButtonHide' } }, '*');
+
+```
+
+#### [`backButtonClicked`]()
+
+An event sent from the wrapper to your game whenever the user taps the Back Button while the game holds ownership (i.e. after calling `backButtonShow`).
+
+You cannot call this method manually — subscribe to it with window.addEventListener.
+
+```javascript
+
+window.addEventListener('message', ({ data }) => {
+  const playdeck = data?.playdeck;
+  if (!playdeck) return;
+
+  if (playdeck.method === 'backButtonClicked') {
+    // User tapped Back — handle in-game navigation here
+  }
+});
+
+```
+
+Full example of BackButton API usage: 
+
+```javascript
+
+const parent = window.parent.window;
+
+// 1. When entering a screen that needs a back button — take ownership
+parent.postMessage({ playdeck: { method: 'backButtonShow' } }, '*');
+
+// 2. Listen for taps
+window.addEventListener('message', ({ data }) => {
+  const playdeck = data?.playdeck;
+  if (!playdeck) return;
+
+  if (playdeck.method === 'backButtonClicked') {
+    goToPreviousScreen();
+  }
+});
+
+// 3. When leaving the screen — release ownership
+parent.postMessage({ playdeck: { method: 'backButtonHide' } }, '*');
+```
+
+> Notes
+> - If the wrapper was opened from the marketplace and the game calls `backButtonHide`, the Back Button reappears with the default "return to marketplace" action.
+> - Ownership is automatically released when the game iframe is unloaded or the game session ends.
+> - Calling `backButtonShow` multiple times is safe — the previous handler is replaced automatically.
+
 ----
 [Back: Highly recommended steps](Highly-recommended-steps)
 <div dir="rtl">
